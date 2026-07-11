@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clean Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #F8F7F4;
+            color: #1E293B;
+        }
+
+        /* Subtle Ambient Glows */
+        .bg-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            filter: blur(140px);
+            opacity: 0.2;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Glassmorphic Elements */
+        .glass-card {
+            background: #FFFFFF;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border:1px solid #E2E8F0;
+            box-shadow:0 8px 32px rgba(0,0,0,.35);
+            transition:all .35s ease;
+        }
+        .glass-card:hover{
+            box-shadow:0 12px 30px rgba(37,99,235,.12);
+
+            transform:translateY(-6px);
+            border-color:#2563EB;
+            background:#FFFFFF;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen relative overflow-x-hidden">
+
+    <div class="bg-glow bg-blue-200 top-[-150px] left-[-100px]"></div>
+    <div class="bg-glow bg-sky-200 top-[40%] right-[-150px]"></div>
+
+    <script>
+        const USER_DATA = {
+            fullName: "Chintala Madhu Latha",
+            headline: "Computer Science and Engineering Student",
+            bio: "Passionate about turning ideas into impactful software, I am a Computer Science and Engineering student focused on web development, problem solving, and continuous learning. I enjoy building scalable applications, solving algorithmic challenges, and contributing to technical communities while constantly expanding my knowledge and skills.",       
+            contactEmail: "madhulathachintala5@gmail.com",
+            githubUrl: "https://github.com/madhulathachintala5",
+            linkedinUrl: "https://www.linkedin.com/in/madhu-latha-chintala-4a7813340/",
+            codechefUrl: "https://www.codechef.com/users/madhulathach18",
+            leetcodeUrl: "https://leetcode.com/u/MadhuLatha18/",
+            // Technical Capabilities (Max 4-6 recommended)
+            skills: [
+                
+                { name: "Frontend Development", details: "Html, CSS, JavaScript", icon: "fa-brands fa-react", color: "text-blue-600" },
+                {name :"Java Prorgramming",details:"Core Java,OOP,Problem solving",icon:"fa-brands fa-java",color: "text-orange-400"},
+                {name: "Python Programming",details:"Python, Basics, File Handling, Problem Solving",icon: "fa-brands fa-python",color: "text-yellow-400"},
+                {name: "C Programming",details: "C Basics, Functions, Arrays, Pointers",icon: "fa-solid fa-code",color: "text-blue-400"}
+                ],
+
+            // Credentials & Certifications
+            certifications: [
+                {title: "Programming in Java (71% - Elite)", issuer: "NPTEL",date: "2025"},
+                {title: "Database Management Systems (DBMS) (64% - Elite)",issuer: "NPTEL",date: "2026"},
+                {title: "Practical HTML & CSS",issuer: "Infosys Springboard",date: "2026"}
+            ],
+
+            experience: [
+                {
+                    role: "Technical Lead",
+                    organization: "Microsoft Learn Student Community (MLSC)",
+                    duration: "June 2026 - Present",
+                    description: "Leading technical initiatives, organizing workshops, mentoring members, and contributing to community projects."
+                },
+                {
+                    role: "Campus Growth Officer",
+                    organization: "Coding Ninjas 10X Club",
+                    duration: "Feburary 2026 - Present",
+                    description: "Promoting coding culture, organizing technical events, creating technical content, and engaging students in club activities."
+                }
+            ],
+
+           achievements: [
+                {
+                    title: "🥈 2nd Place - Coding Contest 2025",
+                    description: "Secured 2nd position in the Coding Contest 2025, demonstrating strong problem-solving and programming skills."
+                },
+                {
+                    title: "💻 500+ Problems Solved on CodeChef",
+                    description: "Solved over 500 coding problems, strengthening expertise in Data Structures and Algorithms, and Competitive Programming like Java , C , Python."
+                },
+                {
+                    title: "🎯 Organized Git & GitHub Workshop",
+                    description: "Successfully organized a Git & GitHub Workshop under the Coding Ninjas 10X Club - VIEW, helping students learn version control and collaborative development."
+                },
+                {
+                    title: "🏆 Organized Git & Go Contest",
+                    description: "Coordinated and organized the Git & Go Contest under the Microsoft Learning Student Community - VIEW, ensuring smooth event execution and active student participation."
+                },
+                {
+                    title: "👩‍💼 Technical Lead - Microsoft Learn Student Community - VIEW",
+                    description: "Leading technical initiatives, mentoring members, and organizing technical events to foster learning and innovation."
+                },
+                {
+                    title: "🚀 Campus Growth Officer - Coding Ninjas 10X Club - VIEW",
+                    description: "Driving campus engagement through technical events, workshops, and community-building initiatives."
+                },
+                {
+                    title: "📜 NPTEL Elite Certification - Programming in Java",
+                    description: "Earned Elite certification with a score of 71% in Programming in Java."
+                },
+                {
+                    title: "📜 NPTEL Elite Certification - DBMS",
+                    description: "Earned Elite certification with a score of 64% in Database Management Systems."
+                }
+            ],
+
+
+
+            // Project Allocations (Max 3 recommended)
+           projects: [
+                {
+                    title: "INONE STUDIO",
+                    description: "An all-in-one online video editing platform designed for beginners and content creators. Features include video trimming, merging, filters, text overlays, audio editing, and AI-powered editing tools in a user-friendly interface.",
+                    tags: ["HTML", "CSS", "JavaScript"],
+                    githubLink: "https://github.com/madhulathachintala5/INONE-STUDIO"
+                },
+                {
+                    title: "SDG 6 - Clean Water & Sanitation",
+                    description: "An interactive website promoting UN Sustainable Development Goal 6. Includes water quality information, pollution reporting, surveys, solutions, an interactive water map, awareness content, and responsive design.",
+                    tags: ["HTML", "CSS", "JavaScript", "Leaflet.js"],
+                    githubLink: "https://github.com/madhulathachintala5/SDG-6-WATER-CRISIS"
+                }
+            ]
+        };
+    </script>
+    <header class="sticky top-0 w-full z-50 bg-[#F8F7F4]/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#about" id="nav-logo" class="text-xl font-extrabold tracking-wider bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">PORTFOLIO</a>
+            <nav class="flex items-center space-x-6 text-xs md:text-sm font-semibold text-slate-600">
+                <a href="#about" class="hover:text-slate-900 transition-colors">About</a>
+                <a href="#skills" class="hover:text-slate-900 transition-colors">Skills</a>
+                <a href="#certifications" class="hover:text-slate-900 transition-colors">Certifications</a>
+                <a href="#experience" class="hover:text-slate-900 transition-colors">Experience</a>
+                <a href="#achievements" class="hover:text-slate-900 transition-colors">Achievements</a>
+                <a href="#profiles" class="hover:text-slate-900 transition-colors">Profiles</a>
+                <a href="#projects" class="hover:text-slate-900 transition-colors">Projects</a>
+                <a href="#contact" class="text-blue-600 hover:text-blue-700 transition-colors">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="w-full max-w-5xl mx-auto px-6 relative z-10 space-y-28 pb-24">
+        
+        <section id="about" class="pt-20 max-w-3xl scroll-mt-24">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-3">
+                Hi, I'm <span id="hero-name" class="bg-gradient-to-r from-blue-700 via-sky-600 to-cyan-500 bg-clip-text text-transparent">Developer</span>
+            </h1>
+            <h2 id="hero-headline" class="text-xl md:text-2xl font-bold text-slate-700 mb-6"></h2>
+            <p id="hero-bio" class="text-slate-600 text-base md:text-lg leading-relaxed"></p>
+        </section>
+
+        <section id="skills" class="space-y-6 scroll-mt-24">
+            <h2 class="text-xs font-bold tracking-wider text-slate-600 uppercase">Skills & Specializations</h2>
+            <div id="skills-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <section id="certifications" class="space-y-6 scroll-mt-24">
+            <h2 class="text-xs font-bold tracking-wider text-slate-600 uppercase">Certifications</h2>
+            <div id="certs-container" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </section>
+
+        <section id="experience" class="space-y-6 scroll-mt-24">
+            <h2 class="text-xs font-bold tracking-wider text-slate-600 uppercase">Experience</h2>
+            <div id="experience-container" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </section>
+
+        <section id="achievements" class="space-y-6 scroll-mt-24">
+            <h2 class="text-xs font-bold tracking-wider text-slate-600 uppercase">Achievements</h2>
+            <div id="achievements-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <section id="profiles" class="space-y-6 scroll-mt-24">
+            <h2 class="text-xs font-bold tracking-wider text-slate-600 uppercase">
+                Coding Profiles
+            </h2>
+
+            <div id="profiles-container"
+                class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            </div>
+        </section>
+
+        <section id="projects" class="space-y-6 scroll-mt-24">
+            <h2 class="text-xs font-bold tracking-wider text-slate-600 uppercase">Selected Projects</h2>
+            <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </section>
+
+        <section id="contact" class="py-12 scroll-mt-24 border-t border-slate-200 text-center max-w-2xl mx-auto space-y-6">
+            <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900">Get In Touch</h2>
+            <p class="text-slate-600 text-sm">Have an intriguing project proposal, application to deploy, or collaborative opportunity? Send an email message directly.</p>
+            <a id="contact-btn" href="#" class="inline-block px-6 py-3 rounded-xl bg-blue-200 hover:bg-purple-500 text-slate-900 text-xs font-bold tracking-wider transition-all shadow-lg shadow-blue-300/30">SEND MAIL MESSAGE</a>
+        </section>
+
+    </main>
+
+    <footer class="w-full max-w-5xl mx-auto px-6 py-10 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-6 relative z-10 text-xs text-slate-500">
+        <div>
+            <p>&copy; <span id="year"></span> <span id="footer-name"></span>. All rights reserved.</p>
+        </div>
+        <div class="flex items-center space-x-6 text-sm">
+            <a id="footer-github" href="#" target="_blank" class="hover:text-slate-900 transition-colors" title="GitHub"><i class="fa-brands fa-github text-lg"></i></a>
+            <a id="footer-linkedin" href="#" target="_blank" class="hover:text-blue-600 transition-colors" title="LinkedIn"><i class="fa-brands fa-linkedin-in text-lg"></i></a>
+            <a id="footer-email" href="#" class="hover:text-blue-600 transition-colors" title="Email"><i class="fa-solid fa-envelope text-lg"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').innerText = new Date().getFullYear();
+
+        // Core Layout Content Engine Generation Process
+        function setupPortfolio() {
+            document.title = `${USER_DATA.fullName} | Developer Portfolio`;
+            document.getElementById('nav-logo').innerText = USER_DATA.fullName.toUpperCase();
+            document.getElementById('hero-name').innerText = USER_DATA.fullName;
+            document.getElementById('hero-headline').innerText = USER_DATA.headline;
+            document.getElementById('hero-bio').innerText = USER_DATA.bio;
+            document.getElementById('footer-name').innerText = USER_DATA.fullName;
+            
+            // Setup Core Contact Triggers
+            document.getElementById('contact-btn').href = `mailto:${USER_DATA.contactEmail}`;
+            document.getElementById('footer-email').href = `mailto:${USER_DATA.contactEmail}`;
+            document.getElementById('footer-github').href = USER_DATA.githubUrl;
+            document.getElementById('footer-linkedin').href = USER_DATA.linkedinUrl;
+
+            // Render Capabilities Cards Grid
+            const skillsContainer = document.getElementById('skills-container');
+            USER_DATA.skills.forEach(skill => {
+                skillsContainer.innerHTML += `
+                    <div class="glass-card p-6 rounded-xl flex items-start space-x-4">
+                        <div class="text-xl mt-1 ${skill.color}"><i class="${skill.icon}"></i></div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 mb-0.5">${skill.name}</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">${skill.details}</p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Render Certifications Section Layout
+            const certsContainer = document.getElementById('certs-container');
+            USER_DATA.certifications.forEach(cert => {
+                certsContainer.innerHTML += `
+                    <div class="glass-card p-5 rounded-xl space-y-1">
+                        <div class="text-blue-600 text-xs font-semibold tracking-wider flex justify-between items-center">
+                            <span>${cert.issuer}</span>
+                            <span class="text-[10px] text-slate-500">${cert.date}</span>
+                        </div>
+                        <h3 class="font-bold text-sm text-slate-900">${cert.title}</h3>
+                    </div>
+                `;
+            });
+
+            const experienceContainer = document.getElementById("experience-container");
+
+                USER_DATA.experience.forEach(exp => {
+                    experienceContainer.innerHTML += `
+                        <div class="glass-card p-5 rounded-xl">
+                            <h3 class="font-bold text-slate-900">${exp.role}</h3>
+                            <p class="text-blue-600 text-sm">${exp.organization}</p>
+                            <p class="text-slate-500 text-xs mb-2">${exp.duration}</p>
+                            <p class="text-slate-600 text-sm">${exp.description}</p>
+                        </div>
+                    `;
+            });
+
+            const achievementsContainer = document.getElementById("achievements-container");
+
+                USER_DATA.achievements.forEach(item => {
+                    achievementsContainer.innerHTML += `
+                        <div class="glass-card p-5 rounded-xl">
+                            <h3 class="font-bold text-slate-900">${item.title}</h3>
+                            <p class="text-slate-600 text-sm mt-2">${item.description}</p>
+                        </div>
+                    `;
+            });
+
+            const profilesContainer = document.getElementById("profiles-container");
+
+profilesContainer.innerHTML = `
+    <a href="${USER_DATA.codechefUrl}" target="_blank"
+       class="glass-card p-6 rounded-xl flex items-center justify-between hover:border-orange-500 transition-all">
+        <div>
+            <h3 class="text-slate-900 font-bold">CodeChef</h3>
+            <p class="text-slate-600 text-sm">
+                Competitive Programming Profile
+            </p>
+        </div>
+        <i class="fa-solid fa-code text-orange-400 text-2xl"></i>
+    </a>
+
+    <a href="${USER_DATA.leetcodeUrl}" target="_blank"
+       class="glass-card p-6 rounded-xl flex items-center justify-between hover:border-yellow-500 transition-all">
+        <div>
+            <h3 class="text-slate-900 font-bold">LeetCode</h3>
+            <p class="text-slate-600 text-sm">
+                DSA & Problem Solving Profile
+            </p>
+        </div>
+        <i class="fa-solid fa-laptop-code text-yellow-400 text-2xl"></i>
+    </a>
+`;
+
+            // Render Project Portfolio Display Showcase Layout Loops
+            const projectsContainer = document.getElementById('projects-container');
+            USER_DATA.projects.forEach(project => {
+                const tagsList = project.tags.map(t => `<span class="text-[10px] bg-blue-50 text-slate-600 border border-blue-100 px-2 py-0.5 rounded">${t}</span>`).join('');
+                
+                // Fallback rendering check to handle incomplete project links cleanly
+                const linkMarkup = (project.githubLink && project.githubLink !== '#') 
+                    ? `<a href="${project.githubLink}" target="_blank" class="inline-flex items-center text-xs text-blue-600 hover:text-blue-700 font-medium space-x-1">
+                            <span><i class="fa-brands fa-github"></i> Source Code</span>
+                            <span>&rarr;</span>
+                       </a>`
+                    : `<span class="text-xs text-gray-600 italic">Code Repository Private</span>`;
+
+                projectsContainer.innerHTML += `
+                    <div class="glass-card p-6 rounded-xl flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap gap-1.5">${tagsList}</div>
+                            <h3 class="text-lg font-bold text-slate-900">${project.title}</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">${project.description}</p>
+                        </div>
+                        <div>
+                            ${linkMarkup}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Initialize script logic on content payload status ready
+        window.addEventListener('DOMContentLoaded', setupPortfolio);
+    </script>
+</body>
+</html>
